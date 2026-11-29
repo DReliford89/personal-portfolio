@@ -369,3 +369,38 @@ textarea[aria-invalid="true"] {
     transition-duration: 0.01ms !important;
   }
 }
+
+
+/* Project filter controls */
+.project-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0 0 8px;
+}
+
+.filter-button {
+  padding: 9px 16px;
+  border: 2px solid var(--navy);
+  border-radius: 6px;
+  background-color: var(--white);
+  color: var(--navy);
+  font: inherit;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.filter-button:hover,
+.filter-button[aria-pressed="true"] {
+  background-color: var(--navy);
+  color: var(--white);
+}
+
+.filter-status {
+  margin: 8px 0 18px;
+  color: var(--main-text);
+}
+
+.project-card[hidden] {
+  display: none;
+}
