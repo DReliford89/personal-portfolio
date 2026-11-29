@@ -90,6 +90,12 @@ Related content is grouped together in cards and sections. This helps visitors u
 
 Consistent colors, typography, navigation styles, buttons, and card designs are used across all three pages. These repeated design elements help visitors recognize related content and create a unified appearance.
 
+## JavaScript Interactions
+
+The Projects page includes an interactive project filter built with JavaScript. Visitors can choose All projects, HTML and CSS, or Accessibility. The selected filter updates the visible project cards immediately without reloading the page. The filter uses querySelector/querySelectorAll and addEventListener, and its buttons expose their selected state with aria-pressed. A live status message announces how many projects are displayed.
+
+The About / Contact page includes JavaScript form validation. Submission is prevented when required information is missing or the email address is invalid. Error messages appear next to the related fields in the page, invalid fields are identified with aria-invalid, and errors clear when the user corrects the input or selects a topic. The form can be completed using a keyboard.
+
 ## Contact Form
 
 The About / Contact page includes a contact form with:
