@@ -1,42 +1,73 @@
-const form = document.getElementById("contact-form");
+const form = document.querySelector("#contact-form");
 
 if (form) {
-  const nameInput = document.getElementById("name");
-  const emailInput = document.getElementById("email");
-  const messageInput = document.getElementById("message");
-  const status = document.getElementById("form-status");
+  const nameInput = document.querySelector("#name");
+  const emailInput = document.querySelector("#email");
+  const messageInput = document.querySelector("#message");
+  const status = document.querySelector("#form-status");
+  const topicError = document.querySelector("#topic-error");
+  const topicInputs = form.querySelectorAll('input[name="topic"]');
 
   const fields = [
     {
       input: nameInput,
-      error: document.getElementById("name-error"),
+      error: document.querySelector("#name-error"),
       message: "Please enter your name."
     },
     {
       input: emailInput,
-      error: document.getElementById("email-error"),
+      error: document.querySelector("#email-error"),
       message: "Please enter a valid email address."
     },
     {
       input: messageInput,
-      error: document.getElementById("message-error"),
+      error: document.querySelector("#message-error"),
       message: "Please enter a message."
     }
   ];
 
-  function showError(input, errorElement, message) {
-    input.setAttribute("aria-invalid", "true");
-    errorElement.textContent = message;
+  function getFieldError(field) {
+    const value = field.input.value.trim();
+
+    if (!value) {
+      return field.message;
+    }
+
+    if (
+      field.input.type === "email" &&
+      !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)
+    ) {
+      return "Please enter a valid email address.";
+    }
+
+    return "";
   }
 
-  function clearError(input, errorElement) {
-    input.removeAttribute("aria-invalid");
-    errorElement.textContent = "";
+  function updateFieldError(field) {
+    const errorMessage = getFieldError(field);
+
+    if (errorMessage) {
+      field.input.setAttribute("aria-invalid", "true");
+      field.error.textContent = errorMessage;
+    } else {
+      field.input.removeAttribute("aria-invalid");
+      field.error.textContent = "";
+    }
+
+    return !errorMessage;
   }
 
   fields.forEach((field) => {
     field.input.addEventListener("input", () => {
-      clearError(field.input, field.error);
+      updateFieldError(field);
+      status.textContent = "";
+    });
+  });
+
+  topicInputs.forEach((topicInput) => {
+    topicInput.addEventListener("change", () => {
+      topicError.textContent = "";
+      status.textContent = "";
     });
   });
 
@@ -47,41 +78,23 @@ if (form) {
     let isValid = true;
 
     fields.forEach((field) => {
-      const value = field.input.value.trim();
-      let errorMessage = "";
-
-      if (!value) {
-        errorMessage = field.message;
-      } else if (
-        field.input.type === "email" &&
-        !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)
-      ) {
-        errorMessage = "Please enter a valid email address.";
-      }
-
-      if (errorMessage) {
-        showError(field.input, field.error, errorMessage);
+      if (!updateFieldError(field)) {
         isValid = false;
 
         if (!firstInvalidField) {
           firstInvalidField = field.input;
         }
-      } else {
-        clearError(field.input, field.error);
       }
     });
 
-    const selectedTopic = form.querySelector(
-      'input[name="topic"]:checked'
-    );
-    const topicError = document.getElementById("topic-error");
+    const selectedTopic = form.querySelector('input[name="topic"]:checked');
 
     if (!selectedTopic) {
       topicError.textContent = "Please select a topic.";
       isValid = false;
 
       if (!firstInvalidField) {
-        firstInvalidField = document.getElementById("question");
+        firstInvalidField = topicInputs[0];
       }
     } else {
       topicError.textContent = "";
@@ -95,7 +108,6 @@ if (form) {
 
     status.textContent =
       "Your form passed validation. This demonstration does not send or store messages.";
-
     form.reset();
   });
 }
