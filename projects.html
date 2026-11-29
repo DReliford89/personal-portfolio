@@ -6,6 +6,7 @@
   <meta name="description" content="Explore projects in my web development portfolio.">
   <title>Projects | Personal Portfolio</title>
   <link rel="stylesheet" href="style.css">
+  <script src="projects-filter.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -31,11 +32,17 @@
       </p>
     </section>
 
-    <section class="content-section">
-      <h2>Featured Work</h2>
+    <section class="content-section" aria-labelledby="featured-work-heading">
+      <h2 id="featured-work-heading">Featured Work</h2>
+      <div class="project-filters" role="group" aria-label="Filter projects">
+        <button class="filter-button" type="button" data-filter="all" aria-pressed="true">All projects</button>
+        <button class="filter-button" type="button" data-filter="web" aria-pressed="false">HTML and CSS</button>
+        <button class="filter-button" type="button" data-filter="accessibility" aria-pressed="false">Accessibility</button>
+      </div>
+      <p id="filter-status" class="filter-status" role="status" aria-live="polite">Showing all 3 projects.</p>
 
-      <div class="card-grid">
-        <article class="card project-card">
+      <div class="card-grid" id="project-list">
+        <article class="card project-card" data-category="web">
           <h3>Personal Portfolio Website</h3>
           <p>
             A website designed to introduce me, share my work, and provide
@@ -44,7 +51,7 @@
           <p class="project-detail"><strong>Skills:</strong> HTML and CSS</p>
         </article>
 
-        <article class="card project-card">
+        <article class="card project-card" data-category="web">
           <h3>Web Design Practice</h3>
           <p>
             Practice creating organized page layouts, readable content,
@@ -53,7 +60,7 @@
           <p class="project-detail"><strong>Skills:</strong> Layout and responsive design</p>
         </article>
 
-        <article class="card project-card">
+        <article class="card project-card" data-category="accessibility">
           <h3>Accessibility Improvements</h3>
           <p>
             Improving website usability through semantic HTML, keyboard
