@@ -9,8 +9,8 @@ A responsive, two-page student portfolio draft using semantic HTML, CSS, and van
 - script.js — mobile navigation interaction and dynamic footer year
 
 ## Personalize before submission
-1. Replace **Alex Morgan** with your name.
-2. Replace **hello@example.com** with an email address you want to publish, or remove the email link.
+1. Confirm your name is displayed as **Darrell Reliford**.
+2. Confirm the contact email is **darrell.reliford@gmail.com**, or remove the email link if you do not want it published.
 3. Update the project descriptions so they accurately describe your own work. These are sample concepts, not completed client projects.
 4. Test both pages at mobile and desktop widths.
 5. Run both pages through WAVE and fix any reported issues.
